@@ -17,7 +17,7 @@ npm run build
 
 ## 1. Put it on GitHub
 
-Create an empty repository named `huzkar-grid-opensource-` on https://github.com/new
+Create an empty repository named `huzkar-grid-opensource` on https://github.com/new
 (no README, no licence: the project already has them). Then, in the project folder:
 
 ```bash
@@ -25,7 +25,7 @@ git init
 git add .
 git commit -m "Huzkar Grid 0.1.0"
 git branch -M main
-git remote add origin https://github.com/alihuzaifa2112006/huzkar-grid-opensource-.git
+git remote add origin https://github.com/alihuzaifa2112006/huzkar-grid-opensource.git
 git push -u origin main
 ```
 
@@ -36,7 +36,7 @@ on every push and pull request.
 
 In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 The workflow `.github/workflows/pages.yml` then publishes the demo to
-`https://alihuzaifa2112006.github.io/huzkar-grid-opensource-/` on every push to `main`.
+`https://alihuzaifa2112006.github.io/huzkar-grid-opensource/` on every push to `main`.
 
 ## 2. Publish to npm
 

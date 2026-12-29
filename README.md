@@ -12,7 +12,7 @@ Works with plain JavaScript or TypeScript, and has a React wrapper.
 npm install huzkar-grid
 ```
 
-**[Live demo](https://alihuzaifa2112006.github.io/huzkar-grid-opensource-/)** ·
+**[Live demo](https://alihuzaifa2112006.github.io/huzkar-grid-opensource/)** ·
 **[Guide](docs/guide.md)** ·
 **[API reference](docs/api.md)** ·
 **[React](docs/react.md)** ·
@@ -121,8 +121,8 @@ Every grid option is a prop. Cells can be React components. See [React](docs/rea
 ## Run the demo locally
 
 ```bash
-git clone https://github.com/alihuzaifa2112006/huzkar-grid-opensource-.git
-cd huzkar-grid-opensource-
+git clone https://github.com/alihuzaifa2112006/huzkar-grid-opensource.git
+cd huzkar-grid-opensource
 npm install
 npm run dev
 ```
@@ -150,7 +150,7 @@ components and right-to-left layout are not built yet. Requests and pull request
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Bugs and ideas go in the
-[issue tracker](https://github.com/alihuzaifa2112006/huzkar-grid-opensource-/issues).
+[issue tracker](https://github.com/alihuzaifa2112006/huzkar-grid-opensource/issues).
 
 ## Licence
 

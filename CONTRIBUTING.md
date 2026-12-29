@@ -5,8 +5,8 @@ Thank you for helping. Bug reports, ideas and pull requests are all welcome.
 ## Set up
 
 ```bash
-git clone https://github.com/alihuzaifa2112006/huzkar-grid-opensource-.git
-cd huzkar-grid-opensource-
+git clone https://github.com/alihuzaifa2112006/huzkar-grid-opensource.git
+cd huzkar-grid-opensource
 npm install
 npm run dev
 ```

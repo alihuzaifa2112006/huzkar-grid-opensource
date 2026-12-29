@@ -5,7 +5,7 @@ import { editing } from './examples/editing';
 import { grouping, masterDetail, tree } from './examples/grouping';
 import { reactDemo } from './examples/react';
 
-const REPO_URL = 'https://github.com/alihuzaifa2112006/huzkar-grid-opensource-';
+const REPO_URL = 'https://github.com/alihuzaifa2112006/huzkar-grid-opensource';
 
 const demos: Demo[] = [overview, editing, grouping, tree, masterDetail, reactDemo];
 

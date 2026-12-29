@@ -23,11 +23,11 @@
   "author": "",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alihuzaifa2112006/huzkar-grid-opensource-.git"
+    "url": "git+https://github.com/alihuzaifa2112006/huzkar-grid-opensource.git"
   },
-  "homepage": "https://github.com/alihuzaifa2112006/huzkar-grid-opensource-#readme",
+  "homepage": "https://github.com/alihuzaifa2112006/huzkar-grid-opensource#readme",
   "bugs": {
-    "url": "https://github.com/alihuzaifa2112006/huzkar-grid-opensource-/issues"
+    "url": "https://github.com/alihuzaifa2112006/huzkar-grid-opensource/issues"
   },
   "type": "module",
   "main": "./dist/index.cjs",
@@ -92,6 +92,7 @@
     }
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
