@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Huzkar Grid: a fast, free and open-source data grid for the web, with a React wrapper." />
+    <title>Huzkar Grid</title>
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#overview">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" />
+          <path d="M2 9h20M9 9v13M15.5 9v13" stroke="var(--page-surface)" stroke-width="1.6" fill="none" />
+        </svg>
+        Huzkar Grid
+      </a>
+      <span class="version" id="version"></span>
+      <nav class="examples" id="examples" aria-label="Examples"></nav>
+      <div class="top-actions">
+        <a class="btn" id="repo-link" href="#">GitHub</a>
+        <button class="btn" id="theme-toggle" type="button"></button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <h1 id="ex-title"></h1>
+        <p id="ex-summary"></p>
+      </section>
+      <div class="toolbar" id="toolbar"></div>
+      <div class="grid-wrap" id="grid"></div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

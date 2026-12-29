@@ -1,0 +1,109 @@
+{
+  "name": "huzkar-grid",
+  "version": "0.1.0",
+  "description": "A fast, free and open-source data grid for the web. Virtual scrolling, sorting, filtering, editing, grouping, tree data, master-detail, Excel export. Zero dependencies, with a React wrapper.",
+  "keywords": [
+    "grid",
+    "data-grid",
+    "datagrid",
+    "table",
+    "ag-grid",
+    "ag-grid-alternative",
+    "data-table",
+    "react",
+    "typescript",
+    "virtual-scroll",
+    "spreadsheet",
+    "excel-export",
+    "master-detail",
+    "row-grouping",
+    "tree-data"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alihuzaifa2112006/huzkar-grid-opensource-.git"
+  },
+  "homepage": "https://github.com/alihuzaifa2112006/huzkar-grid-opensource-#readme",
+  "bugs": {
+    "url": "https://github.com/alihuzaifa2112006/huzkar-grid-opensource-/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/huzkar-grid.global.js",
+  "jsdelivr": "./dist/huzkar-grid.global.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "prepare": "node scripts/css.mjs gen",
+    "dev": "node scripts/css.mjs gen && vite",
+    "build": "node scripts/css.mjs clean gen && tsup && node scripts/css.mjs dist",
+    "build:demo": "node scripts/css.mjs gen && vite build",
+    "preview": "vite preview",
+    "test": "node scripts/css.mjs gen && vitest run",
+    "test:watch": "vitest",
+    "typecheck": "node scripts/css.mjs gen && tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

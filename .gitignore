@@ -1,0 +1,13 @@
+node_modules/
+dist/
+demo-dist/
+coverage/
+*.log
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.tgz
+
+# generated from src/styles.css by scripts/css.mjs
+src/core/cssText.ts
