@@ -56,8 +56,12 @@ To see what would be uploaded without publishing:
 npm pack --dry-run
 ```
 
-npm will ask for a one-time code if your account uses two-factor authentication
-(recommended).
+Turn on two-factor authentication for your npm account (**Account → Two-factor
+authentication**) before you publish. npm then asks you to confirm each publish with a
+one-time code or in the browser.
+
+A published version is permanent: `0.1.0` can never be uploaded again with different
+contents. If something is wrong, fix it and publish `0.1.1`.
 
 ## 3. Release a new version
 
@@ -80,15 +84,43 @@ npm will ask for a one-time code if your account uses two-factor authentication
 
 ### Publishing from GitHub instead
 
-`.github/workflows/publish.yml` publishes to npm when you create a GitHub release.
-To use it:
+`.github/workflows/publish.yml` publishes to npm when you create a GitHub release. It uses
+npm **trusted publishing**: npm checks that the publish comes from this repository's workflow,
+so no npm token is created or stored. (npm is ending direct publishing with tokens that skip
+two-factor authentication, so a token in a repository secret is no longer the way to do this.)
 
-1. On npmjs.com: **Access Tokens → Generate New Token → Granular Access Token** with
-   read and write access to the `huzkar-grid` package.
-2. On GitHub: **Settings → Secrets and variables → Actions → New repository secret**,
-   name `NPM_TOKEN`, value the token.
-3. After `npm version ...` and `git push --follow-tags`, create a release for the new tag on
-   GitHub. The workflow builds, tests and publishes.
+The package has to exist on npm before you can set this up, so the first version is always
+published from your computer (step 2).
+
+One-time setup on npmjs.com:
+
+1. Open the package, then **Settings → Trusted Publisher** and choose **GitHub Actions**.
+2. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Organization or user | `alihuzaifa2112006` |
+   | Repository | `huzkar-grid-opensource` |
+   | Workflow filename | `publish.yml` |
+   | Environment name | leave empty |
+
+3. Under **Allowed actions**, also allow `npm publish`. Staged publishing is always allowed;
+   without this the workflow's `npm publish` is refused.
+4. Do this when you are about to release: a new trusted publisher must complete its first
+   successful publish within 2 days, otherwise it expires and has to be created again.
+5. Recommended once it works: **Settings → Publishing access →
+   Require two-factor authentication and disallow tokens**.
+
+For each release after that:
+
+1. `npm version patch` (or `minor` / `major`), then `git push --follow-tags`.
+2. On GitHub, create a release for the new tag.
+
+The workflow runs the type check, the tests and the build, then publishes. npm adds a
+provenance statement to the package automatically, which shows it was built from this repository.
+
+If the workflow fails with "Unable to authenticate", check that the workflow filename on
+npmjs.com is exactly `publish.yml` and that the repository and user names match.
 
 ## Checklist for a release
 

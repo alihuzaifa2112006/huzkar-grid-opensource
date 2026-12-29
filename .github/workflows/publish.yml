@@ -1,23 +1,28 @@
 name: Publish to npm
 
+# Publishes when a GitHub release is created, with npm trusted publishing (OIDC):
+# npm checks that the publish comes from this workflow, so no npm token is stored anywhere.
+# The one-time setup on npmjs.com is described in docs/publishing.md.
+
 on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+  id-token: write # lets npm verify this workflow as the publisher
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          # trusted publishing needs Node 22.14 or newer and npm 11.5.1 or newer
+          node-version: 24
           registry-url: https://registry.npmjs.org
-          cache: npm
+          package-manager-cache: false # no caching in release builds
       - run: npm ci
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # runs the type check, the tests and the build first (prepublishOnly)
+      - run: npm publish --access public
