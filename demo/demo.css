@@ -58,6 +58,7 @@ body {
 
 .top {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 16px;
   min-height: 56px;
@@ -136,6 +137,10 @@ main {
   padding: var(--page-pad);
 }
 
+.intro {
+  flex: none;
+}
+
 .intro h1 {
   margin: 0 0 4px;
   font-size: 20px;
@@ -151,6 +156,7 @@ main {
 
 .toolbar {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;

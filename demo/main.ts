@@ -18,9 +18,9 @@ const themeBtn = document.getElementById('theme-toggle') as HTMLButtonElement;
 (document.getElementById('repo-link') as HTMLAnchorElement).href = REPO_URL;
 document.getElementById('version')!.textContent = `v${VERSION}`;
 
-let theme: DemoTheme =
-  (localStorage.getItem('huzkar-demo-theme') as DemoTheme | null) ??
-  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+// The demo opens in the light theme, whatever the computer is set to.
+// The button switches to dark, and that choice is remembered.
+let theme: DemoTheme = localStorage.getItem('huzkar-demo-theme') === 'dark' ? 'dark' : 'light';
 let current: DemoHandle | null = null;
 
 function applyTheme(): void {
