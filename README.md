@@ -110,12 +110,25 @@ Every grid option is a prop. Cells can be React components. See [React](docs/rea
 </script>
 ```
 
+## Let an AI assistant set it up
+
+Give Claude, or any other coding assistant, the link below and say what you need:
+
+```text
+Install the npm package huzkar-grid and add a data grid to my orders page,
+with sorting, filtering and pagination.
+Follow https://github.com/alihuzaifa2112006/huzkar-grid-opensource/blob/main/docs/ai-assistants.md
+```
+
+[More prompts](docs/ai-assistants.md), including one for moving a project from AG Grid.
+
 ## Documentation
 
 - [Guide](docs/guide.md): every feature, with examples
 - [API reference](docs/api.md): grid options, column options, methods, events
 - [React](docs/react.md)
 - [Coming from AG Grid](docs/migrating-from-ag-grid.md)
+- [Setting it up with an AI assistant](docs/ai-assistants.md)
 - [Publishing a release](docs/publishing.md) (for maintainers)
 
 ## Run the demo locally
